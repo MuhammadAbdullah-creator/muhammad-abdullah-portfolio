@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Muhammad Abdullah — Software Engineer and Full Stack Developer portfolio.">
+  <title>Muhammad Abdullah | Software Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="site-header"><nav class="nav container" aria-label="Main navigation">
+  <a class="brand" href="#home"><span class="brand-mark">MA</span><span>Muhammad<span class="brand-accent">.</span></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+  <a class="nav-cta" href="#contact">Let's talk ↗</a>
+</nav></header>
+<main>
+<section class="hero section container" id="home">
+ <div class="hero-copy reveal"><div class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR OPPORTUNITIES</div>
+  <p class="hero-kicker">Hello, I'm</p><h1>Muhammad<br><span class="gradient-text">Abdullah.</span></h1>
+  <h2 class="role-line">I'm a <span id="typedRole">Software Engineer</span><span class="typing-cursor">|</span></h2>
+  <p class="hero-description">I build thoughtful digital experiences with modern web technologies — from polished interfaces to powerful backend solutions.</p>
+  <div class="hero-actions"><a class="button button-primary" href="#contact">Get In Touch ↗</a><a class="button button-ghost" href="#projects">Explore My Work ↓</a></div>
+  <div class="hero-socials"><a href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub ↗</a><span class="social-divider"></span><a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn ↗</a><span class="social-divider"></span><span>{{ profile.location }}</span></div>
+ </div>
+ <div class="hero-visual reveal"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  <div class="profile-card"><div class="profile-top"><span></span><span></span><span></span><small>PROFILE / 001</small></div>
+   <div class="avatar-wrap"><div class="avatar-halo"></div><img class="avatar-photo" src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Portrait of Muhammad Abdullah"><span class="avatar-spark spark-a">✳</span><span class="avatar-spark spark-b">✦</span></div>
+   <div class="profile-name">Muhammad Abdullah</div><div class="profile-role">SOFTWARE ENGINEER</div><div class="profile-divider"></div>
+   <div class="profile-meta"><span>FOCUS</span><strong>Full Stack Development</strong></div><div class="profile-meta"><span>BASED IN</span><strong>Pakistan</strong></div>
+   <div class="profile-bottom"><span class="mini-dot"></span> BUILDING THE NEXT IDEA</div>
+  </div><div class="floating-chip chip-code">⌘ Clean code</div><div class="floating-chip chip-python">Py Python</div>
+ </div><a class="scroll-cue" href="#about">— SCROLL TO EXPLORE</a>
+</section>
+<section class="section about-section" id="about"><div class="container">
+ <div class="section-heading reveal"><p class="section-label">01 / ABOUT ME</p><h2>Turning ideas into<br><span class="gradient-text">digital experiences.</span></h2></div>
+ <div class="about-grid"><div class="about-intro reveal"><p class="large-copy">{{ profile.bio }}</p><p class="muted-copy">I value continuous learning, clear communication, and working collaboratively to turn challenges into practical solutions.</p><a class="text-link" href="mailto:{{ profile.email }}">Let's connect ↗</a></div>
+ <div class="about-facts reveal"><div class="fact"><span class="fact-number">01</span><div><h3>Problem Solver</h3><p>Breaking down challenges and finding practical solutions.</p></div></div><div class="fact"><span class="fact-number">02</span><div><h3>Always Learning</h3><p>Exploring tools and techniques to keep growing as a developer.</p></div></div><div class="fact"><span class="fact-number">03</span><div><h3>Team Mindset</h3><p>Communication and collaboration are part of good engineering.</p></div></div></div></div>
+</div></section>
+<section class="section skills-section" id="skills"><div class="container"><div class="section-heading reveal"><p class="section-label">02 / MY TOOLKIT</p><h2>Skills & <span class="gradient-text">technologies.</span></h2><p class="section-subtitle">Tools I use to design, develop, and bring ideas to life.</p></div>
+<div class="skills-grid reveal">{% for skill in skills %}<div class="skill-pill"><span class="skill-icon">{{ "%02d"|format(loop.index) }}</span>{{ skill }}</div>{% endfor %}</div></div></section>
+<section class="section projects-section" id="projects"><div class="container"><div class="section-heading reveal"><p class="section-label">03 / SELECTED WORK</p><h2>Projects in <span class="gradient-text">progress.</span></h2><p class="section-subtitle">A few things are taking shape. Check back soon for project launches and case studies.</p></div>
+<div class="project-placeholder reveal"><div class="project-art"><div class="art-window"><div class="art-bar"><i></i><i></i><i></i></div><div class="art-lines"><b></b><b></b><b></b><b></b></div></div><span class="art-star">✳</span></div><div class="project-content"><span class="project-tag">PORTFOLIO UPDATE</span><h3>Something great is<br>being built.</h3><p>I'm currently working on projects that combine thoughtful design with useful functionality. My work will be showcased here soon.</p><span class="coming-soon"><span class="status-dot"></span> PROJECTS COMING SOON</span></div></div></div></section>
+<section class="section services-section" id="services"><div class="container"><div class="section-heading reveal"><p class="section-label">04 / WHAT I DO</p><h2>Ways I can <span class="gradient-text">help.</span></h2></div><div class="services-grid">{% for number, title, description in services %}<article class="service-card reveal"><span class="service-number">{{ number }}</span><div class="service-arrow">↗</div><h3>{{ title }}</h3><p>{{ description }}</p></article>{% endfor %}</div></div></section>
+<section class="section contact-section" id="contact"><div class="container"><div class="contact-panel reveal"><div class="contact-copy"><p class="section-label">05 / CONTACT</p><h2>Get In <span class="gradient-text">Touch.</span></h2><p>Have an idea, a project, or an opportunity? I'd be glad to hear from you. Let's start a conversation.</p><a class="contact-email" href="mailto:{{ profile.email }}">{{ profile.email }} ↗</a><div class="contact-links"><a href="{{ profile.github }}" target="_blank" rel="noreferrer">GitHub ↗</a><a href="{{ profile.linkedin }}" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://wa.me/{{ profile.whatsapp }}" target="_blank" rel="noreferrer">WhatsApp ↗</a></div></div>
+<form class="contact-form" method="POST" action="{{ url_for('home') }}#contact"><h3>Send a message</h3>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+<label for="name">Your name</label><input id="name" name="name" type="text" placeholder="John Smith" required><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="john@example.com" required><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What would you like to discuss?" required><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Tell me a little about your idea..." required></textarea><button class="button button-primary submit-button" type="submit">Submit Message ↗</button><p class="form-note">Demo form: submissions are validated locally. Use the email link to send a message.</p></form>
+</div></div></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">MA</span><span>Muhammad<span class="brand-accent">.</span></span></a><p>Designed & built with care by Muhammad Abdullah.</p><a href="#home" class="back-top">BACK TO TOP ↑</a></div><div class="container copyright">© <span id="year"></span> Muhammad Abdullah. All rights reserved.</div></footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body></html>

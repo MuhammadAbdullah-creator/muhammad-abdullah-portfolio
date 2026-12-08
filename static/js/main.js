@@ -1,0 +1,7 @@
+const menuToggle=document.getElementById("menuToggle"),navLinks=document.getElementById("navLinks");
+menuToggle?.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));});
+document.querySelectorAll("#navLinks a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuToggle?.setAttribute("aria-expanded","false");}));
+const typedRole=document.getElementById("typedRole"),roles=["Software Engineer","Full Stack Developer","Python Developer","Web Developer"];let roleIndex=0,charIndex=roles[0].length,deleting=false;
+function typeRole(){if(!typedRole)return;const role=roles[roleIndex];charIndex+=deleting?-1:1;typedRole.textContent=role.slice(0,charIndex);let delay=deleting?45:85;if(!deleting&&charIndex===role.length){deleting=true;delay=1300}else if(deleting&&charIndex===0){deleting=false;roleIndex=(roleIndex+1)%roles.length;delay=300}setTimeout(typeRole,delay)}setTimeout(typeRole,1400);
+const items=document.querySelectorAll(".reveal");if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});items.forEach(i=>observer.observe(i))}else{items.forEach(i=>i.classList.add("visible"))}
+document.getElementById("year").textContent=new Date().getFullYear();
